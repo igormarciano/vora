@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useMemo, useState } from 'react'
+import { BankBadge } from '@/components/vora/BankLogo'
 import Link from 'next/link'
 import { CreditCard, ChevronRight, Filter } from 'lucide-react'
 import type { GastoFixo, GastoVariavel, Cartao, CustomCategory } from '@/types'
@@ -451,8 +452,9 @@ function ListaPorCartao({ gastos, fixos, cartoes, customCategories }: { gastos: 
           <div key={cartao?.id ?? 'outros'}>
             <div className="flex items-center justify-between mb-2 px-1">
               <span className="flex items-center gap-2 text-[13px] font-medium text-ink">
-                {cartao?.color && <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: cartao.color }} />}
-                <CreditCard size={14} className="text-ink-2" />
+                {cartao
+                  ? <BankBadge nome={cartao.nome} cor={cartao.color} size={24} />
+                  : <CreditCard size={14} className="text-ink-2" />}
                 {cartao ? cartao.nome : 'Outros (sem cartão)'}
               </span>
               <span className="text-[13px] font-semibold text-ink tabular">{formatCurrency(totalCartao)}</span>

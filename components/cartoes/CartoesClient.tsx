@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { BankBadge } from '@/components/vora/BankLogo'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import { CreditCard, Plus, ChevronRight, Palette } from 'lucide-react'
@@ -119,9 +120,7 @@ function CartaoTile({ resumo, query }: { resumo: ResumoCartao; query: string }) 
       style={{ backgroundColor: corComOpacidade(cor, 0.08), borderColor: corComOpacidade(cor, 0.28) }}
     >
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: cor }}>
-          <CreditCard size={18} className="text-white" />
-        </div>
+        <BankBadge nome={cartao.nome} cor={cor} size={42} />
         <div className="flex-1 min-w-0">
           <p className="text-[15px] font-medium text-ink truncate">{cartao.nome}</p>
           <p className="text-[12px] text-ink-2">

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { BankBadge } from '@/components/vora/BankLogo'
 import { ArrowLeft, CreditCard } from 'lucide-react'
 import type { Cartao, CustomCategory, GastoFixo, GastoVariavel } from '@/types'
 import {
@@ -50,7 +51,7 @@ export function CartaoDetalheClient({
         title={cartao.nome}
         eyebrow={
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cor }} /> Fatura do cartão
+            <BankBadge nome={cartao.nome} cor={cor} size={22} /> Fatura do cartão
           </span>
         }
         actions={<MonthNavigator mes={mes} />}

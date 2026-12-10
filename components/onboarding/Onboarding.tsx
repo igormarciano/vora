@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { BankBadge, type BancoLogoId } from '@/components/vora/BankLogo'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { ChevronLeft, Check, Sparkles, CreditCard, Wallet, Home, Car, Tv, HeartPulse, ShoppingBasket, Target } from 'lucide-react'
@@ -429,7 +430,7 @@ function PassoCartoes({ r, set, temAssinaturas }: PassoProps & { temAssinaturas:
               className={cn('relative h-[88px] rounded-[16px] p-3 text-left flex flex-col justify-between overflow-hidden transition-all active:scale-[0.97]',
                 on ? 'ring-[3px] ring-offset-2 ring-offset-canvas' : 'opacity-90 hover:opacity-100')}
               style={{ background: `linear-gradient(135deg, ${b.cor}, ${b.cor}cc)`, ['--tw-ring-color' as string]: b.cor }}>
-              <span className="w-7 h-5 rounded-[4px] bg-white/35" />
+              <BankBadge banco={b.id as BancoLogoId} size={32} />
               <span className="text-[14px] font-semibold text-white drop-shadow-sm">{b.nome}</span>
               {on && <span className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-white text-ink flex items-center justify-center"><Check size={14} strokeWidth={3} /></span>}
             </button>
