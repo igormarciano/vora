@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient, getUser } from '@/lib/supabase/server'
 import { redirect, notFound } from 'next/navigation'
 import { faturaDoCartao } from '@/lib/engine/mes'
 import { mesDoParametro } from '@/components/layout/MonthNavigator'
@@ -11,7 +11,7 @@ export default async function CartaoDetalhePage({
   searchParams: Promise<{ mes?: string }>
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getUser()
   if (!user) redirect('/login')
 
   const { id } = await params

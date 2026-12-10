@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient, getUser } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { InvestimentosClient } from '@/components/investimentos/InvestimentosClient'
 import {
@@ -13,7 +13,7 @@ import {
 
 export default async function InvestimentosPage() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getUser()
   if (!user) redirect('/login')
 
   const mes = getMesReferencia()

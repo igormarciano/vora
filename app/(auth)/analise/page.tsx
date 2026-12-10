@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient, getUser } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { calcularMeta, getMesReferencia } from '@/lib/engine'
 import {
@@ -8,7 +8,7 @@ import { AnaliseClient, type Sugestao } from '@/components/analise/AnaliseClient
 
 export default async function AnalisePage() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getUser()
   if (!user) redirect('/login')
 
   const mes = getMesReferencia()

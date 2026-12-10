@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient, getUser } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { faturaDoCartao } from '@/lib/engine/mes'
 import { mesDoParametro } from '@/components/layout/MonthNavigator'
@@ -6,7 +6,7 @@ import { CartoesClient } from '@/components/cartoes/CartoesClient'
 
 export default async function CartoesPage({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getUser()
   if (!user) redirect('/login')
 
   const mes = mesDoParametro((await searchParams).mes)

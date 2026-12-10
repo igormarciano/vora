@@ -1,11 +1,11 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient, getUser } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { getMesReferencia, projetarReceitasRecorrentes } from '@/lib/engine'
 import { ReceitasClient } from '@/components/receitas/ReceitasClient'
 
 export default async function ReceitasPage() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getUser()
   if (!user) redirect('/login')
 
   const mes = getMesReferencia()

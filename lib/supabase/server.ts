@@ -1,7 +1,14 @@
+import { cache } from 'react'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
-export async function createClient() {
+/**
+ * Cliente Supabase do servidor. Memorizado por requisição com React `cache`:
+ * layout e página que chamam createClient()/getUser() na mesma renderização
+ * reaproveitam o mesmo cliente e a mesma consulta de usuário, em vez de cada um
+ * fazer sua própria ida ao Supabase Auth.
+ */
+export const createClient = cache(async () => {
   const cookieStore = await cookies()
 
   return createServerClient(
@@ -22,4 +29,11 @@ export async function createClient() {
       },
     }
   )
-}
+})
+
+/** Usuário autenticado da requisição atual (1 chamada ao Auth por renderização). */
+export const getUser = cache(async () => {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  return user
+})

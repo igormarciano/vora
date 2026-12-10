@@ -1,10 +1,10 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient, getUser } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { Onboarding } from '@/components/onboarding/Onboarding'
 
 export default async function SetupPage() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getUser()
   if (!user) redirect('/login')
 
   const { data: profile } = await supabase.from('profiles').select('nome, setup_completo').eq('id', user.id).maybeSingle()

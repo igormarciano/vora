@@ -1,8 +1,17 @@
+'use client'
+
+import dynamic from 'next/dynamic'
 import type { ProjecaoMensal } from '@/types'
-import { ProjecaoFuturaChart } from '@/components/dashboard/charts/ProjecaoFuturaChart'
-import { EvolucaoPatrimonialChart, type EvolucaoPatrimonialPonto } from '@/components/dashboard/charts/EvolucaoPatrimonialChart'
-import { CapacidadeEconomiaChart } from '@/components/dashboard/charts/CapacidadeEconomiaChart'
-import { ComposicaoFinanceiraChart, type ComposicaoFinanceiraDados } from '@/components/dashboard/charts/ComposicaoFinanceiraChart'
+import type { EvolucaoPatrimonialPonto } from '@/components/dashboard/charts/EvolucaoPatrimonialChart'
+import type { ComposicaoFinanceiraDados } from '@/components/dashboard/charts/ComposicaoFinanceiraChart'
+
+// Recharts é a dependência mais pesada do app: os gráficos carregam sob demanda,
+// depois que os números do mês já estão na tela.
+const Placeholder = () => <div className="h-[320px] rounded-[20px] bg-surface shadow-[var(--shadow-card)] animate-pulse" />
+const ProjecaoFuturaChart = dynamic(() => import('@/components/dashboard/charts/ProjecaoFuturaChart').then(m => m.ProjecaoFuturaChart), { ssr: false, loading: Placeholder })
+const EvolucaoPatrimonialChart = dynamic(() => import('@/components/dashboard/charts/EvolucaoPatrimonialChart').then(m => m.EvolucaoPatrimonialChart), { ssr: false, loading: Placeholder })
+const CapacidadeEconomiaChart = dynamic(() => import('@/components/dashboard/charts/CapacidadeEconomiaChart').then(m => m.CapacidadeEconomiaChart), { ssr: false, loading: Placeholder })
+const ComposicaoFinanceiraChart = dynamic(() => import('@/components/dashboard/charts/ComposicaoFinanceiraChart').then(m => m.ComposicaoFinanceiraChart), { ssr: false, loading: Placeholder })
 
 interface DashboardChartsProps {
   projecao: ProjecaoMensal[]

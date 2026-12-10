@@ -1,7 +1,17 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+// Páginas públicas que não dependem de sessão: não gastam ida ao Supabase.
+const PUBLIC_STATIC = ['/privacidade', '/termos']
+const PUBLIC_AUTH = ['/login', '/cadastro', '/recuperar-senha']
+
 export async function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname
+
+  if (pathname.startsWith('/auth/') || pathname.startsWith('/api/') || PUBLIC_STATIC.includes(pathname)) {
+    return NextResponse.next({ request })
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -23,24 +33,17 @@ export async function middleware(request: NextRequest) {
     }
   )
 
-  const { data: { user } } = await supabase.auth.getUser()
+  // getClaims valida o JWT localmente quando o projeto usa chaves assimétricas
+  // (sem ida ao Auth) e renova a sessão quando o token expirou. A verificação
+  // completa do usuário continua no layout autenticado (getUser).
+  const { data } = await supabase.auth.getClaims()
+  const logado = !!data?.claims?.sub
 
-  const pathname = request.nextUrl.pathname
-
-  // Rotas de auth do Supabase — nunca bloquear
-  if (pathname.startsWith('/auth/')) {
-    return supabaseResponse
-  }
-
-  const protectedPaths = ['/dashboard', '/controle', '/investimentos', '/historico', '/configuracoes', '/onboarding', '/setup']
-  const isProtected = protectedPaths.some(p => pathname.startsWith(p))
-
-  if (!user && isProtected) {
+  if (!logado && !PUBLIC_AUTH.includes(pathname) && pathname !== '/') {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  const publicAuthPaths = ['/login', '/cadastro', '/recuperar-senha']
-  if (user && publicAuthPaths.includes(pathname)) {
+  if (logado && PUBLIC_AUTH.includes(pathname)) {
     return NextResponse.redirect(new URL('/dashboard', request.url))
   }
 
@@ -49,6 +52,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|images|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|images|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)',
   ],
 }

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { Page, PageHeader } from '@/components/layout/Page'
 import { Card } from '@/components/vora/ui'
-import { createClient } from '@/lib/supabase/server'
+import { createClient, getUser } from '@/lib/supabase/server'
 import { DashboardCharts } from '@/components/dashboard/DashboardCharts'
 import { AnaliseMensalSection } from '@/components/dashboard/AnaliseMensalSection'
 import {
@@ -22,7 +22,7 @@ const QUANT_MESES = 6
 
 export default async function DashboardPage() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getUser()
 
   if (!user) return null
 
