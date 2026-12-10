@@ -1,5 +1,6 @@
 'use client'
 
+import { ModalLayer } from '@/components/vora/ModalLayer'
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -36,8 +37,8 @@ export function ModalDelete({ label, onConfirm }: ModalDeleteProps) {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
-          <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] animate-in fade-in" onClick={() => setOpen(false)} />
+        <ModalLayer>
+          <div className="absolute inset-0 bg-[rgb(18_24_18/0.45)] animate-in fade-in duration-200" onClick={() => setOpen(false)} />
           <div className="relative bg-canvas sm:bg-white w-full sm:max-w-sm sm:mx-4 rounded-t-[28px] sm:rounded-[24px] p-6 pb-[max(env(safe-area-inset-bottom),24px)] sm:pb-6 shadow-[var(--shadow-float)] flex flex-col gap-4 animate-in slide-in-from-bottom sm:fade-in duration-300">
             <h3 className="text-[20px] font-semibold tracking-[-0.02em] tabular text-ink">Confirmar exclusão</h3>
             <p className="text-[15px] text-ink-2 leading-relaxed">
@@ -60,7 +61,7 @@ export function ModalDelete({ label, onConfirm }: ModalDeleteProps) {
               </button>
             </div>
           </div>
-        </div>
+        </ModalLayer>
       )}
     </>
   )

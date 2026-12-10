@@ -1,5 +1,6 @@
 'use client'
 
+import { ModalLayer } from '@/components/vora/ModalLayer'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Sprout } from 'lucide-react'
@@ -73,8 +74,8 @@ export function ModalInvestirSobra({ open, onOpenChange, disponivel, mes }: Moda
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] animate-in fade-in" onClick={handleClose} />
+    <ModalLayer>
+      <div className="absolute inset-0 bg-[rgb(18_24_18/0.45)] animate-in fade-in duration-200" onClick={handleClose} />
       <div className="relative bg-canvas sm:bg-white w-full sm:max-w-md sm:mx-4 rounded-t-[28px] sm:rounded-[24px] p-6 pb-[max(env(safe-area-inset-bottom),24px)] sm:pb-6 shadow-[var(--shadow-float)] max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom sm:slide-in-from-bottom-4 sm:fade-in duration-300">
         <div className="flex items-center gap-2 mb-1">
           <Sprout size={20} className="text-brand" />
@@ -115,7 +116,7 @@ export function ModalInvestirSobra({ open, onOpenChange, disponivel, mes }: Moda
           </div>
         </form>
       </div>
-    </div>
+    </ModalLayer>
   )
 }
 

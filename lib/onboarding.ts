@@ -82,6 +82,7 @@ export const ASSINATURAS: ItemCatalogo[] = [
   { id: 'max', nome: 'Max', icon: '📺', valor: 39.9, categoria: '📺 Streaming', tipo: 'fixo' },
   { id: 'globoplay', nome: 'Globoplay', icon: '🌐', valor: 24.9, categoria: '📺 Streaming', tipo: 'fixo' },
   { id: 'youtube', nome: 'YouTube Premium', icon: '▶️', valor: 26.9, categoria: '📺 Streaming', tipo: 'fixo' },
+  { id: 'jogos', nome: 'Game Pass / PS Plus', icon: '🎮', valor: 59.9, categoria: '🎮 Jogos', tipo: 'fixo' },
   { id: 'icloud', nome: 'iCloud / Google One', icon: '☁️', valor: 14.9, categoria: '📺 Streaming', tipo: 'fixo' },
   { id: 'chatgpt', nome: 'IA (ChatGPT, Claude...)', icon: '🤖', valor: 110, categoria: '💼 Trabalho', tipo: 'fixo' },
   { id: 'academia', nome: 'Academia', icon: '🏋️', valor: 130, categoria: '💊 Saúde', tipo: 'fixo' },

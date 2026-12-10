@@ -1,5 +1,6 @@
 'use client'
 
+import { ModalLayer } from '@/components/vora/ModalLayer'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Pencil, Plus } from 'lucide-react'
@@ -85,8 +86,8 @@ export function FormReceita({ item, onSuccess, variant = 'link' }: FormReceitaPr
       )}
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
-          <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] animate-in fade-in" onClick={() => setOpen(false)} />
+        <ModalLayer>
+          <div className="absolute inset-0 bg-[rgb(18_24_18/0.45)] animate-in fade-in duration-200" onClick={() => setOpen(false)} />
           <div className="relative bg-canvas sm:bg-white w-full sm:max-w-md sm:mx-4 rounded-t-[28px] sm:rounded-[24px] p-6 pb-[max(env(safe-area-inset-bottom),24px)] sm:pb-6 shadow-[var(--shadow-float)] max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom sm:slide-in-from-bottom-4 sm:fade-in duration-300">
             <h3 className="text-[22px] font-bold tracking-[-0.02em] text-ink mb-5">
               {item ? 'Editar receita' : 'Nova receita'}
@@ -141,7 +142,7 @@ export function FormReceita({ item, onSuccess, variant = 'link' }: FormReceitaPr
               </div>
             </form>
           </div>
-        </div>
+        </ModalLayer>
       )}
     </>
   )

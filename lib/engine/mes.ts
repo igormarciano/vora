@@ -76,7 +76,7 @@ export function faturaDoCartao(
 // ── Análise: onde cortar ─────────────────────────────────────────────────────
 
 /** Categorias que normalmente são escolha (dá pra reduzir sem mexer no essencial). */
-const DISCRICIONARIAS = ['streaming', 'restaurante', 'lazer', 'roupas', 'beleza', 'compras online', 'marketing']
+const DISCRICIONARIAS = ['streaming', 'restaurante', 'lazer', 'roupas', 'beleza', 'compras online', 'marketing', 'jogos']
 
 export function ehDiscricionaria(categoria: string): boolean {
   const c = categoria.toLowerCase()

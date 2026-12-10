@@ -195,7 +195,7 @@ export function GastosClient({ mes, gastosFixos, gastosVariaveis, cartoes, custo
         <FixosSection gastos={gastosFixos} cartoes={cartoes} customCategories={customCategories} />
       )}
       {subTab === 'Variáveis' && (
-        <VariaveisSection gastos={gastosVariaveis} cartoes={cartoes} customCategories={customCategories} />
+        <VariaveisSection gastos={gastosVariaveis} fixos={gastosFixos} cartoes={cartoes} customCategories={customCategories} />
       )}
     </Page>
     </MesGastosContext.Provider>
@@ -281,7 +281,7 @@ const TIPOS_PAGAMENTO = [
   { value: 'credito', label: '💳 Crédito' },
 ]
 
-function VariaveisSection({ gastos, cartoes, customCategories }: { gastos: GastoVariavel[]; cartoes: Cartao[]; customCategories: CustomCategory[] }) {
+function VariaveisSection({ gastos, fixos, cartoes, customCategories }: { gastos: GastoVariavel[]; fixos: GastoFixo[]; cartoes: Cartao[]; customCategories: CustomCategory[] }) {
   const [agrupamento, setAgrupamento] = useState<Agrupamento>('padrao')
   const [categoria, setCategoria] = useState<string | null>(null)
   const [status, setStatus] = useState<StatusFiltro>('todos')
@@ -358,7 +358,7 @@ function VariaveisSection({ gastos, cartoes, customCategories }: { gastos: Gasto
 
       {agrupamento === 'padrao' && <ListaPadrao gastos={filtrados} cartoes={cartoes} customCategories={customCategories} />}
       {agrupamento === 'categoria' && <ListaPorCategoria gastos={filtrados} cartoes={cartoes} customCategories={customCategories} />}
-      {agrupamento === 'cartao' && <ListaPorCartao gastos={filtrados} cartoes={cartoes} customCategories={customCategories} />}
+      {agrupamento === 'cartao' && <ListaPorCartao gastos={filtrados} fixos={fixos} cartoes={cartoes} customCategories={customCategories} />}
     </div>
   )
 }
@@ -374,6 +374,10 @@ function ListaPadrao({ gastos, cartoes, customCategories }: { gastos: GastoVaria
     </div>
   )
 }
+
+/** Valor que o gasto pesa no mês: a parcela, quando parcelado. */
+const valorDoMes = (g: GastoVariavel) =>
+  g.parcelado && g.total_parcelas ? g.valor_parcela ?? g.valor / g.total_parcelas : g.valor
 
 function ListaPorCategoria({ gastos, cartoes, customCategories }: { gastos: GastoVariavel[]; cartoes: Cartao[]; customCategories: CustomCategory[] }) {
   const grupos = useMemo(() => {
@@ -397,7 +401,7 @@ function ListaPorCategoria({ gastos, cartoes, customCategories }: { gastos: Gast
   return (
     <div className="flex flex-col gap-4">
       {grupos.map(([categoria, items]) => {
-        const subtotal = items.reduce((s, i) => s + i.valor, 0)
+        const subtotal = items.reduce((s, i) => s + valorDoMes(i), 0)
         return (
           <div key={categoria}>
             <div className="flex items-center justify-between mb-2 px-1">
@@ -414,7 +418,7 @@ function ListaPorCategoria({ gastos, cartoes, customCategories }: { gastos: Gast
   )
 }
 
-function ListaPorCartao({ gastos, cartoes, customCategories }: { gastos: GastoVariavel[]; cartoes: Cartao[]; customCategories: CustomCategory[] }) {
+function ListaPorCartao({ gastos, fixos, cartoes, customCategories }: { gastos: GastoVariavel[]; fixos: GastoFixo[]; cartoes: Cartao[]; customCategories: CustomCategory[] }) {
   const grupos = useMemo(() => {
     const map = new Map<string, { cartao: Cartao | null; items: GastoVariavel[] }>()
     for (const g of gastos) {
@@ -438,7 +442,11 @@ function ListaPorCartao({ gastos, cartoes, customCategories }: { gastos: GastoVa
   return (
     <div className="flex flex-col gap-4">
       {grupos.map(({ cartao, items }) => {
-        const subtotal = items.reduce((s, i) => s + i.valor, 0)
+        // Antes somava o valor cheio das compras parceladas; agora usa a parcela do mês.
+        const subtotal = items.reduce((s, i) => s + valorDoMes(i), 0)
+        const fixosDoCartao = cartao ? fixos.filter(f => f.vinculado_cartao_id === cartao.id) : []
+        const totalFixos = fixosDoCartao.reduce((s, f) => s + f.valor, 0)
+        const totalCartao = subtotal + totalFixos
         return (
           <div key={cartao?.id ?? 'outros'}>
             <div className="flex items-center justify-between mb-2 px-1">
@@ -447,7 +455,7 @@ function ListaPorCartao({ gastos, cartoes, customCategories }: { gastos: GastoVa
                 <CreditCard size={14} className="text-ink-2" />
                 {cartao ? cartao.nome : 'Outros (sem cartão)'}
               </span>
-              <span className="text-[13px] text-ink-2">Subtotal: {formatCurrency(subtotal)}</span>
+              <span className="text-[13px] font-semibold text-ink tabular">{formatCurrency(totalCartao)}</span>
             </div>
             <div
               className="rounded-[20px] border px-4"
@@ -456,6 +464,24 @@ function ListaPorCartao({ gastos, cartoes, customCategories }: { gastos: GastoVa
                 : { backgroundColor: 'white', borderColor: '#ece4db' }}
             >
               {items.map(item => <VariavelRow key={item.id} item={item} cartoes={cartoes} customCategories={customCategories} />)}
+
+              {/* Total acumulado do cartão no mês */}
+              <div className="flex flex-col gap-1 py-3.5 border-t" style={{ borderColor: cartao?.color ? corComOpacidade(cartao.color, 0.25) : 'rgb(60 74 60 / 0.08)' }}>
+                {totalFixos > 0 && (
+                  <>
+                    <div className="flex justify-between text-[13px] text-ink-2">
+                      <span>Compras e parcelas</span><span className="tabular">{formatCurrency(subtotal)}</span>
+                    </div>
+                    <div className="flex justify-between text-[13px] text-ink-2">
+                      <span>Contas fixas vinculadas ({fixosDoCartao.length})</span><span className="tabular">{formatCurrency(totalFixos)}</span>
+                    </div>
+                  </>
+                )}
+                <div className="flex justify-between items-baseline">
+                  <span className="text-[14px] font-semibold text-ink">{cartao ? 'Total do cartão no mês' : 'Total sem cartão'}</span>
+                  <span className="text-[17px] font-bold text-ink tabular">{formatCurrency(totalCartao)}</span>
+                </div>
+              </div>
             </div>
           </div>
         )

@@ -134,7 +134,7 @@ export function TabBar() {
 
       {maisAberto && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
-          <div className="absolute inset-0 bg-black/25 animate-in fade-in" onClick={() => setMaisAberto(false)} />
+          <div className="absolute inset-0 bg-[rgb(18_24_18/0.45)] animate-in fade-in duration-200" onClick={() => setMaisAberto(false)} />
           <div className="absolute bottom-0 inset-x-0 bg-canvas rounded-t-[28px] p-4 pb-[max(env(safe-area-inset-bottom),16px)] animate-in slide-in-from-bottom duration-300">
             <div className="mx-auto mb-3 w-9 h-1.5 rounded-full bg-[#d5d9d3]" />
             <div className="flex items-center justify-between px-2 mb-3">

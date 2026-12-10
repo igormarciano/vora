@@ -1,5 +1,6 @@
 'use client'
 
+import { ModalLayer } from '@/components/vora/ModalLayer'
 import { useState, useEffect } from 'react'
 import { Plus, Repeat, ShoppingBag } from 'lucide-react'
 import type { Cartao, CustomCategory } from '@/types'
@@ -65,8 +66,8 @@ export function ModalAdicionarGasto({ cartoes, customCategories = [], defaultTip
 
       {/* Etapa de seleção de tipo */}
       {open && tipo === null && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
-          <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] animate-in fade-in" onClick={handleClose} />
+        <ModalLayer>
+          <div className="absolute inset-0 bg-[rgb(18_24_18/0.45)] animate-in fade-in duration-200" onClick={handleClose} />
           <div className="relative bg-canvas sm:bg-white w-full sm:max-w-md sm:mx-4 rounded-t-[28px] sm:rounded-[24px] p-6 pb-[max(env(safe-area-inset-bottom),24px)] sm:pb-6 shadow-[var(--shadow-float)] animate-in slide-in-from-bottom sm:slide-in-from-bottom-4 sm:fade-in duration-300">
             <h3 className="text-[22px] font-bold tracking-[-0.02em] text-ink mb-1">Novo gasto</h3>
             <p className="text-[14px] text-ink-2 mb-5">Esse gasto se repete todo mês ou varia?</p>
@@ -96,7 +97,7 @@ export function ModalAdicionarGasto({ cartoes, customCategories = [], defaultTip
               Cancelar
             </button>
           </div>
-        </div>
+        </ModalLayer>
       )}
 
       {/* Formulário (controlado) — renderizado fora da árvore de seleção para reaproveitar os forms existentes */}
