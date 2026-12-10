@@ -45,7 +45,3 @@ export function MonthNavigator({ mes }: { mes: string }) {
   )
 }
 
-/** Lê `?mes=YYYY-MM-01` com fallback para o mês atual. */
-export function mesDoParametro(mes?: string): string {
-  return mes && /^\d{4}-\d{2}-\d{2}$/.test(mes) ? mes : getMesReferencia()
-}

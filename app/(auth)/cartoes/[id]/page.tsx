@@ -1,7 +1,7 @@
 import { createClient, getUser } from '@/lib/supabase/server'
 import { redirect, notFound } from 'next/navigation'
 import { faturaDoCartao } from '@/lib/engine/mes'
-import { mesDoParametro } from '@/components/layout/MonthNavigator'
+import { mesDoParametro } from '@/lib/engine'
 import { CartaoDetalheClient } from '@/components/cartoes/CartaoDetalheClient'
 
 export default async function CartaoDetalhePage({

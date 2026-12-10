@@ -1,7 +1,7 @@
 import { createClient, getUser } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { faturaDoCartao } from '@/lib/engine/mes'
-import { mesDoParametro } from '@/components/layout/MonthNavigator'
+import { mesDoParametro } from '@/lib/engine'
 import { CartoesClient } from '@/components/cartoes/CartoesClient'
 
 export default async function CartoesPage({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {

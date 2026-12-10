@@ -209,3 +209,8 @@ export function gerarProjecaoMensal(
 
   return meses
 }
+
+/** Lê `?mes=YYYY-MM-01` com fallback para o mês atual. Pode ser usado no servidor. */
+export function mesDoParametro(mes?: string): string {
+  return mes && /^\d{4}-\d{2}-\d{2}$/.test(mes) ? mes : getMesReferencia()
+}
